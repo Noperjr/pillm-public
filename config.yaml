@@ -1,0 +1,23 @@
+# Pillm configuration. Environment variables override these:
+#   PILLM_MODEL_PATH, PILLM_SEARXNG_URL, PILLM_THREADS
+model:
+  path: models/qwen2.5-3b-instruct-q4_k_m.gguf
+  n_ctx: 8192
+  n_threads: 4          # Pi 4 has 4 cores
+  n_gpu_layers: 0       # CPU-only on the Pi
+  temperature: 0.3
+  max_tokens: 1024
+
+agent:
+  max_steps: 6          # max tool calls before forcing a final answer
+
+search:
+  # Point this at the SearXNG instance on your other machine.
+  searxng_url: http://SEARXNG-HOST:8080
+  max_results: 5
+  fetch_char_limit: 6000
+  timeout: 20
+
+server:
+  host: 0.0.0.0
+  port: 8000

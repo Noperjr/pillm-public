@@ -1,0 +1,20 @@
+models/
+train/adapters/
+train/fused/
+train/data/*.jsonl
+llama.cpp/
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS cruft
+.DS_Store
+
+# Training/conversion run logs (regenerable artifacts)
+train/logs/
+
+# Belt-and-suspenders: never commit model/adapter blobs wherever they land
+*.gguf
+*.safetensors

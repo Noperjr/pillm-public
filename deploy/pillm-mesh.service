@@ -1,0 +1,23 @@
+# Meshtastic DM bridge for Pillm. Runs AFTER the main pillm server so /chat is up.
+# Install on the Pi (edit User=/WorkingDirectory= to match — check whoami & pwd):
+#   sudo cp deploy/pillm-mesh.service /etc/systemd/system/
+#   sudo systemctl enable --now pillm-mesh
+#   journalctl -u pillm-mesh -f
+#
+# The bridge needs serial access: sudo usermod -aG dialout <user> (re-login once).
+# Override any PILLM_MESH_* setting by adding it to /home/pi/pillm/.env.
+[Unit]
+Description=Pillm Meshtastic DM bridge
+After=pillm.service
+Wants=pillm.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/pillm
+EnvironmentFile=-/home/pi/pillm/.env
+ExecStart=/usr/bin/env python3 scripts/mesh_bridge.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

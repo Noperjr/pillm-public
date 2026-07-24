@@ -1,0 +1,7 @@
+# Meshtastic DM bridge deps (optional — only needed on the Pi that has the node).
+# Install with:  pip install -r requirements-mesh.txt
+meshtastic>=2.3
+# meshtastic pulls in pyserial and pypubsub; requests is used to talk to the
+# local pillm server. requests is already a transitive dep, but pin it here so
+# the bridge works even on a minimal install.
+requests>=2.28
